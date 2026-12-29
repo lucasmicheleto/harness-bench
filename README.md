@@ -130,6 +130,20 @@ Environment variables: `HARNESS_BENCH_OPENCODE` (binary or fake `.js` script for
 | `static-checks` | overlay `harness-packs/static-checks` | General zero-dep static checks: opt-in `execute.after` plugin (`node --check` + forbidden-pattern scan for `eval(`, `new Function(`, `debugger`, `TODO`/`FIXME`) + `static-checks-playbook` skill |
 | `rigor` | overlay `harness-packs/rigor` | Composite general pack: `occam` + `proof` + `static-checks` |
 
+### General harness packs
+
+The general packs are task-independent overlays (usable on any task):
+
+```bash
+node bin/harness-bench.js run --task greenfield-interval-overlap --profile baseline,occam,proof,static-checks,rigor \
+  --model <provider/model> --reps 1
+```
+
+- `occam` - minimal-code discipline (Ponytail / lazy senior): smallest correct change, reuse/delete before adding.
+- `proof` - logical verification: `P -> Q` rules, `INVARIANTS.md` proof obligations, falsification, seeded property/exhaustive tests.
+- `static-checks` - zero-dep static checks: opt-in `execute.after` plugin (`node --check`, forbidden-pattern scan) + playbook skill.
+- `rigor` - composite of `occam` + `proof` + `static-checks`.
+
 ## Tasks
 
 | Task | Kind | What it evaluates |

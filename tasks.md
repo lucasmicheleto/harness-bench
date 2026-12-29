@@ -111,5 +111,5 @@
 - [x] `rigor` composite pack/profile = `occam` + `proof` + `static-checks` (merged AGENTS.md, verbatim skills/agents/plugin)
 - [x] New discriminating tasks: `greenfield-expr-eval` (proof-oriented; seeded property/algebraic verifier; `INVARIANTS.md`; fixture 0 / reference 12/12), `greenfield-minimal-template` (minimalism-trap; source-size budget <= 40 non-empty lines; fixture 0 / reference 12/12), `greenfield-checksum-kit` (checksum/state-integrity; fixture 0 / reference 12/12)
 - [x] Update count assertions (profiles 9→13, tasks 8→11, greenfield 4→7), add `test/static-check.test.js` to npm test; full suite **79/79**, `validate` OK (13 profiles, 11 tasks)
-- [ ] Evaluation: baseline vs task `full` vs `occam`/`proof`/`static-checks`/`rigor` across tasks/models (pilot `--reps 1` then repeats); analyze with `report`/`recommend`
+- [~] Evaluation pilot (in progress): `deepseek-v4.1-flash-1214` × 4 tasks (`greenfield-interval-overlap`, `greenfield-expr-eval`, `greenfield-minimal-template`, `greenfield-checksum-kit`) × profiles `baseline,full,occam,proof,static-checks,rigor` × `--reps 1` (24 jobs; timeout 480s, max-steps 25, max-tool-calls 35; out `.harness-bench/results-alibaba-general-packs-pilot`); then repeats and analysis with `report`/`recommend`
 - [ ] Document general-pack findings and limits in the README
