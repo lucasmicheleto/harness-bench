@@ -44,6 +44,7 @@ Covers **greenfield** (create from scratch), **brownfield** (existing codebase),
 - Baseline = profile with no artifacts, with isolated global config so the user's global instructions/skills do not leak.
 - The `validation` pack and the `karpathy-bias` profile are task-independent overlays.
 - General (task-independent) harness packs are overlays too (same mechanism as `validation`/`post-edit-hook`); they are the priority research direction because they say more about how LLMs work and their limits than task-specific harnesses.
+- Large models are deprioritized for now: they take too long and are rarely effective in the fully automated harness setup. Evaluation runs **one test at a time** (foreground, result shown immediately) using **flash models only** (e.g. `alibaba-token-plan/deepseek-v4.1-flash-1214`), instead of large background matrices.
 - The verifier runs in-process via dynamic import; checks can call `ctx.run(cmd, args, opts)` with `cwd=workspace` and `WORKSPACE` in the env.
 - External dependencies are forbidden in tasks (pure Node), for offline and deterministic execution.
 
@@ -69,7 +70,7 @@ Covers **greenfield** (create from scratch), **brownfield** (existing codebase),
     - `rigor` (composite): `occam` + `proof` + `static-checks`; profile `rigor`.
     - New tasks: `greenfield-expr-eval` (proof-oriented), `greenfield-minimal-template` (minimalism trap, source-size budget), `greenfield-checksum-kit` (checksum/state integrity) — each fixture 0 / reference 12/12.
     - Suite 79/79; `validate` OK (13 profiles, 11 tasks).
-    - Pending: evaluation matrix (baseline vs task `full` vs `occam`/`proof`/`static-checks`/`rigor` across tasks/models) and README findings; AST strategy remains deferred.
+    - Pending: single-test-at-a-time evaluation (foreground, small/fast models only; large-model matrices deferred) and README findings; AST strategy remains deferred.
 
 ## Review guided by harness.md and agents.md
 Goal: check the benchmark harness against the principles of gradual controls (Tell/Show/Check/Block), control loop, context, persistence, verifiability, and repeated evaluation. Implement only gaps confirmed in the code and record evidence; do not turn didactic recommendations from the sources into automatic requirements without justification.
