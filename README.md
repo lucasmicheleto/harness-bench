@@ -10,6 +10,40 @@ Reproducible benchmark to measure the effect of **agent harnesses** (instruction
 
 Each run executes [OpenCode](https://opencode.ai) in an isolated workspace, with the task harness applied according to the selected **profile**, and verifies the result with deterministic checks in pure Node.
 
+## Key findings (Alibaba DeepSeek runs, 2026-12-29)
+
+Directional results from the first model matrix (OpenCode v2.6.7, Alibaba Token Plan, 6 DeepSeek models, `--reps 1` — single runs, not statistically significant).
+
+**1. Efficient models do not benefit from the harness on simple/mid tasks — they benefit when the task is complex or ambiguous.**
+
+- On simple/mid greenfield tasks (`greenfield-word-count`, `greenfield-csv-summary`), every available model reached 100% score without a harness (ceiling effect). On `greenfield-csv-summary`, adding the `full` harness was mostly pure overhead for already-efficient models — same 100% score at a much higher cost:
+
+| Model | baseline tokens | `full` tokens | Δ tokens | Score |
+|---|---:|---:|---:|---:|
+| `deepseek-v4.1-flash-1214` | 61,760 | 332,013 | **+437%** | 100% → 100% |
+| `deepseek-v4.1-flash` | 82,847 | 137,756 | +66% | 100% → 100% |
+| `deepseek-v4.1-flash-1017` | 378,082 | 407,980 | +8% | 100% → 100% |
+| `deepseek-v4-flash-0731` | 615,082 | 201,367 | −67% | 100% → 100% |
+
+  Only the model with a wasteful baseline (`0731`) was helped by the harness on a simple task; the lean ones paid overhead for no gain.
+
+- On the complex/ambiguous task (`greenfield-interval-overlap`), the harness changed effectiveness — baseline models stalled at 66.7% (or 41.7% for `v4-pro`), and `full` unlocked 100%:
+
+| Model | baseline score | `full` score |
+|---|---:|---:|
+| `deepseek-v4.1-flash-1214` | 66.7% | **100%** (and −43% tokens, −47% time) |
+| `deepseek-v4.1-flash-1017` | 66.7% | **100%** |
+| `deepseek-v4-flash-0731` | 66.7% | **100%** |
+| `deepseek-v4.1-flash` | 66.7% | 66.7% |
+| `deepseek-v4-pro-0813` | 66.7% | 66.7% |
+| `deepseek-v4-pro` | 41.7% | 75.0% |
+
+**2. `deepseek-v4.1-flash-1214` is the standout.**
+
+It was the cheapest and fastest baseline on every task — `greenfield-word-count` 35,277 tokens / 14.9s; `greenfield-csv-summary` 61,760 / 43.7s; `greenfield-interval-overlap` 228,969 / 108s — and the only model that **improved score and reduced cost** with the `full` harness on the ambiguous task (228,969 → 130,316 tokens, 108s → 57s).
+
+Also noteworthy: "pro" models were not better on the logic/ambiguity task (`deepseek-v4-pro` had the worst baseline, 41.7%, and both pro variants timed out on `full`/`validation` in `greenfield-csv-summary`).
+
 ## Concepts
 
 - **Task**: a small project with a specification (`README.md`/`ISSUES.md`/`FEATURE.md`), initial workspace, prompt, "good" harness, and its own verifier. Types (`kind`): `greenfield` (create from scratch), `brownfield` (change existing codebase), and `bias` (bias/reasoning: Wason and short blanket).
