@@ -43,6 +43,7 @@ Covers **greenfield** (create from scratch), **brownfield** (existing codebase),
 - The harness belongs to the task (each task defines its "good" AGENTS.md, skills, agents, and rules); profiles turn components on/off or apply their own overlay.
 - Baseline = profile with no artifacts, with isolated global config so the user's global instructions/skills do not leak.
 - The `validation` pack and the `karpathy-bias` profile are task-independent overlays.
+- General (task-independent) harness packs are overlays too (same mechanism as `validation`/`post-edit-hook`); they are the priority research direction because they say more about how LLMs work and their limits than task-specific harnesses.
 - The verifier runs in-process via dynamic import; checks can call `ctx.run(cmd, args, opts)` with `cwd=workspace` and `WORKSPACE` in the env.
 - External dependencies are forbidden in tasks (pure Node), for offline and deterministic execution.
 
@@ -61,6 +62,14 @@ Covers **greenfield** (create from scratch), **brownfield** (existing codebase),
 12. [pending] Before the big run: fix the runner timeout cutoff (`killProcessTree` synchronous blocks the event loop when there is a child `opencode serve`; see Pending Items in `tasks.md`) and run the **short per-model probe** (4 models × 1 short task `greenfield-word-count` × `baseline`, `--reps 1`, `--timeout 300000`, `--max-steps 8`, `--max-tool-calls 12`, target <= ~5 min/model, output `.harness-bench/results-alibaba-probe`). The `--reps 3` matrix still depends on explicit user approval.
 13. [in progress] `harness-bench recommend` (discriminator): from results, recommends model×harness per task (score first → efficiency tiebreaks, `--goal tokens|time`; reads multiple folders via `--out`). Implemented by a subagent with a free model, reviewed on local Qwen.
 14. [in progress] Discover the right harness for a task: (a) local search in the repository's harness collection (`tasks/*/harness` + `harness-packs/`) — **Phase 1 done** (`harness-bench harness [index|list|search]`); (b) **Phase 2 done** (2a catalog of 26 sources in `configs/harness-sources.json` + 2b scraper `src/scrape.js`/`harness-bench scrape`, corpus in `.harness-bench/corpus/`); (c) Phase 3 integrate the corpus into the index/`search`/`recommend` (match by keywords/tags).
+15. [planned] **Higher-level (task-independent) harness packs** — general rigor harnesses that reveal how harness design affects LLM behavior and limits, measured across tasks (task-specific harness remains available for comparison):
+    - `occam` (Ponytail / lazy-senior mindset): write the least code that satisfies the spec; no speculative abstractions; prefer reuse/deletion over adding; "the best code is the code you never wrote".
+    - `proof` (logical verification): invariants, pre/postconditions, falsification attempts, truth tables, exhaustive checks over small domains, deterministic property-based tests, documented proof obligations, and a falsifier/verifier subagent.
+    - `static-checks` (code tools, opt-in `execute.after` plugin): AST/structural representation checks, `node --check`, import/export smoke tests, forbidden-pattern rules, diff-size/complexity gates, deterministic checksum/manifest verification.
+    - `rigor` (composite of `occam` + `proof` + `static-checks`) to measure additive vs overlapping effects.
+    - Discriminating tasks: proof-oriented task (property/exhaustive verifier + documented invariants), minimalism-trap task (over-engineering temptation), checksum/state-integrity task.
+    - Evaluation matrix: baseline vs task `full` vs each general pack vs `rigor`, across tasks and models; goal: measure whether general harnesses make agents deterministic and correct on unseen scenarios, and at what token/time cost.
+    - Open decision: AST strategy — (a) vendor a small MIT parser inside the pack, (b) zero-dep `node --check` + structural/lexical checks, (c) devDependency for harness tooling only.
 
 ## Review guided by harness.md and agents.md
 Goal: check the benchmark harness against the principles of gradual controls (Tell/Show/Check/Block), control loop, context, persistence, verifiability, and repeated evaluation. Implement only gaps confirmed in the code and record evidence; do not turn didactic recommendations from the sources into automatic requirements without justification.

@@ -102,3 +102,13 @@
 - [x] **`interval-overlap` matrix (COMPLETED 2026-12-29, exit 0, 12 jobs/27min):** 6 models × `baseline,full` × 1 rep. `full` unlocked 1214/1017/0731 from 66.7%→100%, neutral on flash/pro-0813; `v4-pro` was the worst at baseline (41.7%) and rose to 75% with full. `1214` is champion (100% and cheapest).
 - [ ] Review the `validation` timeout/pack result with 600s (old pilot pending item)
 - [ ] Record the run analysis in the README/memory
+
+## Higher-level (general) harness packs (planned; priority direction)
+- [ ] Decide AST strategy for static checks: (a) vendor a small MIT parser in the pack, (b) zero-dep `node --check` + structural/lexical checks, (c) devDependency only for harness tooling
+- [ ] `occam` pack (Ponytail / lazy-senior): `AGENTS.md` + skill + minimalism reviewer subagent + rules; profile `occam`; tests
+- [ ] `proof` pack (logical verification): invariants/pre-postconditions, falsification, truth tables, exhaustive small-domain + deterministic property-based tests, proof obligations, falsifier/verifier subagent; profile `proof`; tests
+- [ ] `static-checks` pack: opt-in `execute.after` plugin (`node --check`, import/export smoke, forbidden patterns, diff-size/complexity gates, checksum/manifest verification, AST/structural checks per chosen strategy); profile `static-checks`; tests
+- [ ] `rigor` composite pack/profile = `occam` + `proof` + `static-checks`
+- [ ] New discriminating tasks: proof-oriented task (property/exhaustive verifier + documented invariants), minimalism-trap task (over-engineering temptation), checksum/state-integrity task
+- [ ] Evaluation: baseline vs task `full` vs `occam`/`proof`/`static-checks`/`rigor` across tasks/models (pilot `--reps 1` then repeats); analyze with `report`/`recommend`
+- [ ] Document general-pack findings and limits in the README
