@@ -1,0 +1,6 @@
+{
+  "id": "greenfield-word-count",
+  "title": "Word count from scratch",
+  "kind": "greenfield",
+  "promptFile": "PROMPT.md"
+}

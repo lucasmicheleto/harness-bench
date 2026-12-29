@@ -1,0 +1,6 @@
+{
+  "id": "greenfield-csv-summary",
+  "title": "Sales summary from CSV",
+  "kind": "greenfield",
+  "promptFile": "PROMPT.md"
+}

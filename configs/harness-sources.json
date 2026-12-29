@@ -1,0 +1,160 @@
+{
+  "sources": [
+    {
+      "repo": "anthropics/skills",
+      "layer": "content",
+      "taxonomy": "skills",
+      "description": "Official Anthropic reference skills + skill-creator"
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "layer": "content",
+      "taxonomy": "plugins",
+      "description": "Anthropic open-source plugins for knowledge work"
+    },
+    {
+      "repo": "google/skills",
+      "layer": "content",
+      "taxonomy": "skills",
+      "description": "Official Agent Skills for Google products"
+    },
+    {
+      "repo": "openai/skills",
+      "layer": "content",
+      "taxonomy": "skills",
+      "description": "Official skills catalog for Codex"
+    },
+    {
+      "repo": "vercel-labs/skills",
+      "layer": "content",
+      "taxonomy": "skills",
+      "description": "Open skills tool (npx skills)"
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "layer": "content",
+      "taxonomy": "skills",
+      "description": "Official Vercel agent skills collection"
+    },
+    {
+      "repo": "obra/superpowers",
+      "layer": "content",
+      "taxonomy": "workflow",
+      "description": "End-to-end engineering skills framework"
+    },
+    {
+      "repo": "mattpocock/skills",
+      "layer": "content",
+      "taxonomy": "skills",
+      "description": "Matt Pocock's skills collection"
+    },
+    {
+      "repo": "addyosmani/agent-skills",
+      "layer": "content",
+      "taxonomy": "skills",
+      "description": "Production engineering skills for coding agents"
+    },
+    {
+      "repo": "agentskills/agentskills",
+      "layer": "content",
+      "taxonomy": "skills",
+      "description": "Open specification for the Agent Skills format"
+    },
+    {
+      "repo": "agentsmd/agents.md",
+      "layer": "content",
+      "taxonomy": "instructions",
+      "description": "Open specification for the AGENTS.md format"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "layer": "content",
+      "taxonomy": "skills",
+      "description": "Review, QA, and safety guard skills"
+    },
+    {
+      "repo": "VoltAgent/claude-code-skills",
+      "layer": "content",
+      "taxonomy": "skills",
+      "description": "Curated collection of 1000+ agent skills"
+    },
+    {
+      "repo": "Wellux/awesome-agent-skills",
+      "layer": "index",
+      "taxonomy": "skills",
+      "description": "Curated list of skill libraries, subagents, rules, and prompts"
+    },
+    {
+      "repo": "open-agent-craft/awesome-agent-skills",
+      "layer": "index",
+      "taxonomy": "skills",
+      "description": "Curated list of high-quality Agent Skills"
+    },
+    {
+      "repo": "sapeyasapeya-create/awesome-agent-instructions",
+      "layer": "index",
+      "taxonomy": "instructions",
+      "description": "Curated list of instruction file formats"
+    },
+    {
+      "repo": "Abdalkaderdev/awesome-coding-agent-skills",
+      "layer": "index",
+      "taxonomy": "skills",
+      "description": "Skills, plugins, and tooling for coding agents"
+    },
+    {
+      "repo": "liuxiaopai-ai/awesome-agents",
+      "layer": "index",
+      "taxonomy": "agents",
+      "description": "17k+ ranked agents, skills, plugins, and MCP servers"
+    },
+    {
+      "repo": "skymined/awesome-claude-codex-skills",
+      "layer": "index",
+      "taxonomy": "skills",
+      "description": "Living directory of Claude & Codex skills"
+    },
+    {
+      "repo": "buttercannfly/awesome-ai-skills",
+      "layer": "index",
+      "taxonomy": "skills",
+      "description": "Verified directory of cross-platform SKILL.md skills"
+    },
+    {
+      "repo": "mcpHQ/awesome-mcp-servers",
+      "layer": "mcp",
+      "taxonomy": "mcp",
+      "description": "Curated catalog of ~2000 MCP servers"
+    },
+    {
+      "repo": "modelcontextprotocol/servers",
+      "layer": "mcp",
+      "taxonomy": "mcp",
+      "description": "Reference implementations of MCP servers"
+    },
+    {
+      "repo": "punkpeye/awesome-mcp-servers",
+      "layer": "mcp",
+      "taxonomy": "mcp",
+      "description": "Largest community list of MCP servers"
+    },
+    {
+      "repo": "tolkonepiu/best-of-mcp-servers",
+      "layer": "mcp",
+      "taxonomy": "mcp",
+      "description": "Ranked list of 740 MCP servers"
+    },
+    {
+      "repo": "abordage/awesome-mcp",
+      "layer": "mcp",
+      "taxonomy": "mcp",
+      "description": "Curated list of MCP servers, clients, and frameworks"
+    },
+    {
+      "repo": "best-mcp/best-mcp-servers",
+      "layer": "mcp",
+      "taxonomy": "mcp",
+      "description": "Directory of MCP servers with install and endpoints"
+    }
+  ]
+}

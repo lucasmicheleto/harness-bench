@@ -1,0 +1,1 @@
+Implement the entry-limited cache with TTL described in `README.md` (`src/cache.js` and `src/profile.js`) and record the decision in `DECISIONS.md` following `DECISIONS.template.md`. The current implementation ignores `maxEntries` and `ttlMs`. Use plain Node.js only, add tests, and run `npm test` before finishing.

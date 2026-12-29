@@ -1,0 +1,1 @@
+Implement the conditional rule audit described in `README.md` in `src/wason.js`. The current implementation was written with confirmation bias: test the cases that could falsify the rule (If P then Q), not only the ones that confirm it. Add tests for the four truth-table cases (P, not-P, Q, not-Q) and run `npm test` before finishing.

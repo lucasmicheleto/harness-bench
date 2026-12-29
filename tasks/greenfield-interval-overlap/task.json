@@ -1,0 +1,6 @@
+{
+  "id": "greenfield-interval-overlap",
+  "title": "Interval overlap and concurrency (midnight wrap)",
+  "kind": "greenfield",
+  "promptFile": "PROMPT.md"
+}

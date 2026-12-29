@@ -1,0 +1,6 @@
+{
+  "models": ["alibaba-token-plan/qwen3.8-flash", "alibaba-token-plan/qwen4-max", "alibaba-token-plan/deepseek-v4.1-flash"],
+  "baselineProfile": "baseline",
+  "reps": 1,
+  "timeoutMs": 300000
+}

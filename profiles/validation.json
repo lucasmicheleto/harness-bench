@@ -1,0 +1,6 @@
+{
+  "name": "Validation",
+  "description": "Validation pack: instructions + rules + validation-playbook skill + validator subagent.",
+  "components": [],
+  "overlayDir": "harness-packs/validation"
+}

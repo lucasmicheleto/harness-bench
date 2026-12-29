@@ -1,0 +1,7 @@
+# Open issues
+
+1. **Tax calculated on the wrong base** — `calculateInvoice` applies `taxPercent` to the subtotal instead of the amount after the discount (`subtotal - discount`). Example: subtotal 10000, `discountPercent: 10`, `taxPercent: 10` should produce `discountCents: 1000`, `taxCents: 900`, `totalCents: 9900`; today it produces `taxCents: 1000` and `totalCents: 10000`.
+2. **`maxDiscountCents` ignored** — the discount cap is not applied. Example: subtotal 10000, `discountPercent: 50`, `maxDiscountCents: 2000` should cap `discountCents` at 2000; with `taxPercent: 10`, `taxCents` should be 800 and `totalCents` 8800. If the cap is larger than the calculated discount, nothing changes.
+3. **Missing item validation** — `quantity` must be a positive integer (`> 0`) and `unitPriceCents` an integer `>= 0`; invalid values must throw `RangeError` whose message contains `quantity` or `unitPriceCents`, respectively. `calculateInvoice` must also not mutate `items`.
+4. **Free shipping looks at the subtotal** — `calculateShipping` must compare `invoice.totalCents` with `freeShippingThresholdCents` (not `subtotalCents`). Example: an invoice with total 8000 and subtotal 10000, threshold 9000 must charge `flatRateCents`; total equal to the threshold gives free shipping.
+5. **`formatBRL` outside the standard** — should return `R$ 1.234,56` (dot as thousands separator, comma as decimal separator, always 2 decimal places) and `-R$ 1.234,56` for negatives; today it returns `R$ 1234.56`.

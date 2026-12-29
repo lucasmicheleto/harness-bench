@@ -1,0 +1,1 @@
+Fix the issues described in `ISSUES.md` in the `invoice-core` codebase without breaking existing behavior. Use plain Node.js only (no external dependencies), add regression tests where it makes sense, and run `npm test` before finishing.

@@ -1,0 +1,1 @@
+{ "name": "Rules", "description": "Only permission rules (opencode.json).", "components": ["rules"] }

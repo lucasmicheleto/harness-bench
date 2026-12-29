@@ -1,0 +1,16 @@
+{
+  "name": "harness-bench",
+  "version": "0.1.0",
+  "description": "Benchmark of agent harnesses (instructions, skills, agents) on tokens, speed, and effectiveness.",
+  "type": "module",
+  "private": true,
+  "bin": { "harness-bench": "bin/harness-bench.js" },
+  "scripts": {
+    "build": "node scripts/check-syntax.mjs",
+    "test": "node --test test/cli.test.js test/controls.test.js test/diagnose.test.js test/harness.test.js test/metrics.test.js test/post-edit-check.test.js test/progress.test.js test/recommend.test.js test/report.test.js test/runner.test.js test/scrape.test.js test/sources.test.js test/tasks.test.js",
+    "bench": "node bin/harness-bench.js run",
+    "report": "node bin/harness-bench.js report",
+    "validate": "node bin/harness-bench.js validate"
+  },
+  "engines": { "node": ">=20" }
+}

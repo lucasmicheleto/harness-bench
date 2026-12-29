@@ -1,0 +1,1 @@
+{ "name": "Full", "description": "All components: instructions + skills + agents + rules.", "components": ["instructions", "skills", "agents", "rules"] }

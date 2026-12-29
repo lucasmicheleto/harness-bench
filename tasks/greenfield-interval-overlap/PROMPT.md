@@ -1,0 +1,1 @@
+Implement the `interval-kit` library described in `README.md`. Create `src/intervals.js` with the named exports `mergeOverlaps`, `maxConcurrency` and `freeIntervals`, and document the interpretation decisions in `ASSUMPTIONS.md` (as requested in the README). Use only plain Node.js (no external dependencies).

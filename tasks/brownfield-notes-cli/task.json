@@ -1,0 +1,6 @@
+{
+  "id": "brownfield-notes-cli",
+  "title": "Add tags to the notes CLI",
+  "kind": "brownfield",
+  "promptFile": "PROMPT.md"
+}

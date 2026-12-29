@@ -1,0 +1,1 @@
+{ "name": "Agents", "description": "Only custom subagents (.opencode/agents).", "components": ["agents"] }

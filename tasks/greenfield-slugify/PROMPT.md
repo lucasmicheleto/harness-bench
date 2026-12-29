@@ -1,0 +1,1 @@
+Implement the `slugify-kit` library described in `README.md`. Create `src/slugify.js` with the named export `slugify` and make sure all examples and edge-case rules work. Use only plain Node.js (no external dependencies).

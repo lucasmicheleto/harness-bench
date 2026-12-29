@@ -1,0 +1,7 @@
+{
+  "name": "Karpathy Bias",
+  "description": "Custom primary agent (Karpathy style) with self-correction, short-blanket trade-offs, and falsification (Wason).",
+  "components": [],
+  "overlayDir": "harness-packs/karpathy-bias",
+  "agent": "karpathy-bias"
+}

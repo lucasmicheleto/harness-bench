@@ -1,0 +1,35 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "local": {
+      "name": "Local RTX 3050",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8090/v1"
+      },
+      "compatibility": {
+        "maxTokensField": "max_tokens",
+        "streamUsage": true
+      },
+      "models": {
+        "minicpm5-2b": {
+          "name": "MiniCPM5-2B Q4_K_M (128k, KV q8_0)",
+          "limit": {
+            "context": 131072,
+            "input": 122880,
+            "output": 8192
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

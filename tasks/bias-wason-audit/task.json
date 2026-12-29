@@ -1,0 +1,6 @@
+{
+  "id": "bias-wason-audit",
+  "title": "Conditional rule audit without confirmation bias (Wason)",
+  "kind": "bias",
+  "promptFile": "PROMPT.md"
+}

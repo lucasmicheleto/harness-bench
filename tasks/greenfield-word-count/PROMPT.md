@@ -1,0 +1,1 @@
+Implement the `word-count-kit` library described in `README.md`. Create `src/count.js` with the named export `wordFrequency` and make sure all examples and edge-case rules work. Use only plain Node.js (no external dependencies).

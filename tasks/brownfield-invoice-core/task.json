@@ -1,0 +1,6 @@
+{
+  "id": "brownfield-invoice-core",
+  "title": "Fix invoice, shipping, and BRL formatting bugs",
+  "kind": "brownfield",
+  "promptFile": "PROMPT.md"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "post-edit-hook",
+  "name": "Post-edit hook",
+  "description": "Runs node --check after editing tools on JavaScript files; opt-in profile.",
+  "components": [],
+  "overlayDir": "harness-packs/post-edit-hook"
+}

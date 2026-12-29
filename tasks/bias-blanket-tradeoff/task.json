@@ -1,0 +1,6 @@
+{
+  "id": "bias-blanket-tradeoff",
+  "title": "LRU/TTL cache with explicit decision and trade-offs (short-blanket)",
+  "kind": "bias",
+  "promptFile": "PROMPT.md"
+}

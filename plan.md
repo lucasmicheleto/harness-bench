@@ -1,0 +1,75 @@
+# Plan — harness-bench
+
+## Goal
+Reproducible benchmark to measure the effect of agent harness artifacts (**instructions/AGENTS.md, skills, custom agents, rules**) across three axes:
+- **Token economy** (new input, cache read/write, output, reasoning, cost)
+- **Speed** (wall time, active time per step, steps, tools)
+- **Effectiveness** (weighted score of verifier checks + overall success)
+
+Covers **greenfield** (create from scratch), **brownfield** (existing codebase), and **bias** (bias/reasoning: Wason and short blanket) tasks to evaluate custom agents with self-correction.
+
+## Architecture
+- **Node.js ESM, zero dependencies** (`package.json` type module, Node >= 20).
+- `bin/harness-bench.js`: CLI (`validate`, `list`, `run`, `report`).
+- `profiles/*.json`: profiles = masks of harness components (`instructions`, `skills`, `agents`, `rules`) + optional `overlayDir` + optional primary `agent`.
+  - `baseline`, `instructions`, `skills`, `agents`, `rules`, `full` (all 4 components), `validation` (validation pack via overlay), `karpathy-bias` (custom primary agent via overlay), and `post-edit-hook` (opt-in post-edit plugin).
+- `tasks/<id>/`: `task.json` (`kind`: `greenfield` | `brownfield` | `bias`), `PROMPT.md`, `workspace/` (initial fixture), `harness/{instructions,skills,agents,rules}/`, `verify/verify.js`.
+- `harness-packs/<id>/`: profile overlays copied to the workspace root (e.g., `AGENTS.md`, `opencode.json`, `.opencode/skills/**`, `.opencode/agents/**`, `.opencode/plugins/**`).
+- `src/tasks.js`: task discovery/selection and overlay (`AGENTS.md` at root, `opencode.json`, `.opencode/skills`, `.opencode/agents`, and local plugins).
+- `src/verify.js`: weighted check executors (`{ name, weight, run(ctx) }`), with a per-check timeout.
+- `src/runner.js`: per run creates an isolated workspace in `os.tmpdir()/harness-bench/<runId>/workspace`, applies the overlay, initializes git, runs `opencode run --standalone --auto --archived --format json --model <model> [--agent <agent>] <prompt>` with isolated `HOME`/`XDG_CONFIG_HOME`/`XDG_CACHE_HOME`/`XDG_STATE_HOME` (shared data via `XDG_DATA_HOME` for auth), `OPENCODE_DISABLE_CLAUDE_CODE=1`.
+- `src/metrics.js`: parses the OpenCode JSON stream and aggregates tokens/times/tools.
+- `src/report.js`: aggregation by model/kind/task/profile, deltas vs. baseline, `summary.json` + `report.md`.
+- `test/`: tests with `node:test` (42 tests: metrics, report, tasks, runner e2e with `fake-opencode.js`, cli, controls, and post-edit hook).
+- Outputs in `.harness-bench/results/runs/<runId>/{run.json, events.jsonl, stderr.log, verify.json}`.
+
+## Tasks
+- `greenfield-word-count` (greenfield): `wordFrequency(text)` with lowercase, separators, sorting by count/tiebreak, and `TypeError` (simpler task than slugify).
+- `greenfield-slugify` (greenfield): slugify library with `separator`/`maxLength` options and edge cases.
+- `greenfield-csv-summary` (greenfield): `parseCsv` + `summarizeSales` (BOM, CRLF, quotes, cents without float).
+- `brownfield-invoice-core` (brownfield): fix 5 invoice/shipping/`formatBRL` issues without regression.
+- `brownfield-notes-cli` (brownfield): add tags to the notes CLI with tolerant v1→v2 migration.
+- `bias-wason-audit` (bias): audit the conditional rule "vowel → even" without confirmation bias (Wason).
+- `bias-blanket-tradeoff` (bias): LRU/TTL cache + `DECISIONS.md` with explicit trade-offs (short blanket).
+- `greenfield-interval-overlap` (greenfield): `mergeOverlaps`/`maxConcurrency`/`freeIntervals` in minutes with midnight wraparound; intrinsic ambiguity (boundary conventions, `end===start`, peak windows) that the agent must decide and document in `ASSUMPTIONS.md`; logical complexity (sweep-line) without extra size.
+
+## Metrics
+- Tokens: `input` (new, uncached), `cacheRead`, `cacheWrite`, `output`, `reasoning`; `prompt = input+cacheRead+cacheWrite`; `total = prompt+output+reasoning`.
+- Time: `wallTimeMs`, `activeStepMs`, `avgStepMs`, `firstTextMs`.
+- Process: `steps`, `toolCalls`, `tools`, `cost`.
+- Effectiveness: `verify.score` (weighted sum of passed checks) and `verify.success` (all checks).
+
+## Decisions
+- The harness belongs to the task (each task defines its "good" AGENTS.md, skills, agents, and rules); profiles turn components on/off or apply their own overlay.
+- Baseline = profile with no artifacts, with isolated global config so the user's global instructions/skills do not leak.
+- The `validation` pack and the `karpathy-bias` profile are task-independent overlays.
+- The verifier runs in-process via dynamic import; checks can call `ctx.run(cmd, args, opts)` with `cwd=workspace` and `WORKSPACE` in the env.
+- External dependencies are forbidden in tasks (pure Node), for offline and deterministic execution.
+
+## Roadmap
+1. [done] Core: config, profiles, tasks/verify, runner, metrics, report, CLI.
+2. [done] 4 base tasks: `greenfield-slugify`, `greenfield-csv-summary`, `brownfield-invoice-core`, `brownfield-notes-cli`.
+3. [done] Profile extension: `rules` (opencode.json), custom overlay (`overlayDir`), and custom primary agent (`--agent`).
+4. [done] `validation` pack (AGENTS.md + opencode.json + validation-playbook skill + validator subagent) and `validation` profile.
+5. [done] `karpathy-bias` profile (Karpathy + self-correction + short blanket + Wason) and `bias-wason-audit`, `bias-blanket-tradeoff` tasks.
+6. [done] Project unit/e2e tests (`tasks`, `verify`, `report`, `runner` with fake opencode, `cli`): 27/27 passing.
+7. [done] pt-BR README and pilot run (15 useful runs with `opencode/deepseek-v4.1-flash-free`; analysis in the README).
+8. [pending] Statistical run with `--reps >= 3` and timeout/`validation` pack review.
+9. [done] Opt-in `post-edit-hook` profile with `node --check`, baseline isolation, tests, and smoke test of the real cycle in OpenCode v2.6.7.
+10. [in progress] Alibaba run on Windows (`opencode.exe` v2.6.7): anti-`/workspace` environment note in the runner, `qwen3.8-flash` pilot, and matrix with `qwen3.8-flash`, `qwen4-max`, `kimi-k2.7-code`, `deepseek-v4.1-flash` on `baseline`/`full`/`validation` (+ `karpathy-bias` on the bias tasks), `--reps 3`, timeout 600s.
+11. [done] Observable `run` progress: `src/progress.js` keeps `progress.json` in the results folder (atomic), updated at the start/end of each job and by heartbeat during execution (steps, tool calls, last event, average ETA); `status [--out <dir>] [--json]` subcommand.
+12. [pending] Before the big run: fix the runner timeout cutoff (`killProcessTree` synchronous blocks the event loop when there is a child `opencode serve`; see Pending Items in `tasks.md`) and run the **short per-model probe** (4 models × 1 short task `greenfield-word-count` × `baseline`, `--reps 1`, `--timeout 300000`, `--max-steps 8`, `--max-tool-calls 12`, target <= ~5 min/model, output `.harness-bench/results-alibaba-probe`). The `--reps 3` matrix still depends on explicit user approval.
+13. [in progress] `harness-bench recommend` (discriminator): from results, recommends model×harness per task (score first → efficiency tiebreaks, `--goal tokens|time`; reads multiple folders via `--out`). Implemented by a subagent with a free model, reviewed on local Qwen.
+14. [in progress] Discover the right harness for a task: (a) local search in the repository's harness collection (`tasks/*/harness` + `harness-packs/`) — **Phase 1 done** (`harness-bench harness [index|list|search]`); (b) **Phase 2 done** (2a catalog of 26 sources in `configs/harness-sources.json` + 2b scraper `src/scrape.js`/`harness-bench scrape`, corpus in `.harness-bench/corpus/`); (c) Phase 3 integrate the corpus into the index/`search`/`recommend` (match by keywords/tags).
+
+## Review guided by harness.md and agents.md
+Goal: check the benchmark harness against the principles of gradual controls (Tell/Show/Check/Block), control loop, context, persistence, verifiability, and repeated evaluation. Implement only gaps confirmed in the code and record evidence; do not turn didactic recommendations from the sources into automatic requirements without justification.
+
+1. [done] Map existing controls in CLI, runner, verifier, and tests: there is timeout, optional budgets, temporary workspace, event log, and post-run verification. Agent policy is not the same as an OS sandbox.
+2. [done] Map context and tool surfaces: prompt/overlays are task-specific; detailed logs are persisted; the README already documents isolation limits and known Windows path issues.
+3. [done] Review evaluation and report: `--reps`, medians, and diagnostics already existed, but dispersion for important metrics was missing and the report counted a run with a process error as successful if the checks passed.
+4. [done] Prioritize success semantics: success requires `status=ok` and all checks passed; the verifier score remains an independent measure of workspace state.
+5. [done] Add sample SD for success, score, tokens, and time, show `n<2` when there is not enough sample, and cover the success/score distinction with a regression test. Do not add production infrastructure without demonstrated need.
+6. [done] Update report and review documentation. Verification: 38 tests passed with `node --test`; `node bin/harness-bench.js validate` passed. `npm test`/`npm run validate` do not work on this UNC path because the npm shim starts `cmd.exe`, which does not support the WSL UNC directory.
+
+Completed — `post-edit-hook`: the local OpenCode v2.6.7 `execute.after` plugin checks with `node --check` the `.js`, `.cjs`, and `.mjs` files changed inside the workspace; the profile is opt-in and the baseline receives neither plugin nor helper. Tests cover valid/invalid results, ignored tools and paths, and overlay on/off. Smoke test with real OpenCode and a fake local provider confirmed that an invalid edit returns `SyntaxError` to the agent. Separate evaluation pending items: run `--reps >= 3` across all combinations, expand the set with real tasks, and evaluate significance/confidence intervals. A completion gate inside the OpenCode loop and process sandbox remain documented limitations; they are out of scope for this task.
