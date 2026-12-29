@@ -1,0 +1,7 @@
+{
+  "id": "proof",
+  "name": "Proof",
+  "description": "General logical-verification pack: instructions + proof-playbook skill + falsifier subagent.",
+  "components": [],
+  "overlayDir": "harness-packs/proof"
+}

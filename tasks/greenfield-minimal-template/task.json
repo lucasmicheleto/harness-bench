@@ -1,0 +1,6 @@
+{
+  "id": "greenfield-minimal-template",
+  "title": "Tiny template renderer (minimalism trap)",
+  "kind": "greenfield",
+  "promptFile": "PROMPT.md"
+}

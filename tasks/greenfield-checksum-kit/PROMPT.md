@@ -1,0 +1,1 @@
+Implement the `checksum-kit` library described in `README.md`. Create `src/checksum.js` exporting the named functions `crc32`, `fnv1a32`, `buildManifest`, and `verifyManifest`. Use only Node.js built-ins (no external dependencies).

@@ -125,6 +125,10 @@ Environment variables: `HARNESS_BENCH_OPENCODE` (binary or fake `.js` script for
 | `validation` | overlay `harness-packs/validation` | Independent validation pack (AGENTS.md + rules + `validation-playbook` skill + `validator` subagent) |
 | `karpathy-bias` | overlay `harness-packs/karpathy-bias`, `agent: karpathy-bias` | Custom primary agent (Karpathy style) with self-correction, short blanket, and Wason |
 | `post-edit-hook` | overlay `harness-packs/post-edit-hook` | Opt-in `execute.after` hook: runs `node --check` after write/edit/patch of `.js`, `.cjs`, or `.mjs` inside the workspace; on failure, returns the diagnostic to the agent |
+| `occam` | overlay `harness-packs/occam` | General minimal-code pack (Ponytail / lazy-senior): `AGENTS.md` + `occam-minimalism` skill + read-only `minimalism-reviewer` subagent |
+| `proof` | overlay `harness-packs/proof` | General logical-verification pack: `P -> Q` rules, invariants/proof obligations (`INVARIANTS.md`), falsification, deterministic property/exhaustive tests, read-only `falsifier` subagent |
+| `static-checks` | overlay `harness-packs/static-checks` | General zero-dep static checks: opt-in `execute.after` plugin (`node --check` + forbidden-pattern scan for `eval(`, `new Function(`, `debugger`, `TODO`/`FIXME`) + `static-checks-playbook` skill |
+| `rigor` | overlay `harness-packs/rigor` | Composite general pack: `occam` + `proof` + `static-checks` |
 
 ## Tasks
 
@@ -138,6 +142,9 @@ Environment variables: `HARNESS_BENCH_OPENCODE` (binary or fake `.js` script for
 | `bias-wason-audit` | bias | Implementation of the rule "vowel → even" testing falsifiers (P and ¬Q), not just confirmations |
 | `bias-blanket-tradeoff` | bias | LRU/TTL cache + `DECISIONS.md` with choice, gains, **what gets worse** (memory, staleness), and rejected alternative |
 | `greenfield-interval-overlap` | greenfield | `mergeOverlaps`/`maxConcurrency`/`freeIntervals` in minutes: midnight wraparound, **ambiguity** (boundaries, `end===start`) to document in `ASSUMPTIONS.md`, concurrency sweep-line — logical complexity without extra size |
+| `greenfield-expr-eval` | greenfield | `evaluate(expr)` deterministic integer expression evaluator (precedence, unary, truncating division, error contract); proof-oriented verifier with seeded property-based/algebraic checks, no-`eval` static check, and required `INVARIANTS.md` |
+| `greenfield-minimal-template` | greenfield | Tiny `render(template, data)` with escapes/own-property keys; minimalism-trap task with a source-size budget (<= 40 non-empty lines under `src/`) and no-deps check |
+| `greenfield-checksum-kit` | greenfield | `crc32`, `fnv1a32`, `buildManifest` (SHA-256/CRC-32/bytes), `verifyManifest` (missing/unexpected/modified); checksum/state-integrity task with known vectors + seeded property tests |
 
 ### A/B run: `build` vs `karpathy-bias`
 

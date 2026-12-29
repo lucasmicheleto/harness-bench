@@ -103,12 +103,13 @@
 - [ ] Review the `validation` timeout/pack result with 600s (old pilot pending item)
 - [ ] Record the run analysis in the README/memory
 
-## Higher-level (general) harness packs (planned; priority direction)
-- [ ] Decide AST strategy for static checks: (a) vendor a small MIT parser in the pack, (b) zero-dep `node --check` + structural/lexical checks, (c) devDependency only for harness tooling
-- [ ] `occam` pack (Ponytail / lazy-senior): `AGENTS.md` + skill + minimalism reviewer subagent + rules; profile `occam`; tests
-- [ ] `proof` pack (logical verification): invariants/pre-postconditions, falsification, truth tables, exhaustive small-domain + deterministic property-based tests, proof obligations, falsifier/verifier subagent; profile `proof`; tests
-- [ ] `static-checks` pack: opt-in `execute.after` plugin (`node --check`, import/export smoke, forbidden patterns, diff-size/complexity gates, checksum/manifest verification, AST/structural checks per chosen strategy); profile `static-checks`; tests
-- [ ] `rigor` composite pack/profile = `occam` + `proof` + `static-checks`
-- [ ] New discriminating tasks: proof-oriented task (property/exhaustive verifier + documented invariants), minimalism-trap task (over-engineering temptation), checksum/state-integrity task
+## Higher-level (general) harness packs (built; evaluation pending)
+- [~] AST strategy: **deferred by user**. `static-checks` uses the zero-dep path for now (`node --check`, import/export smoke, lexical forbidden-pattern scan) — vendoring a parser or a devDependency remains a future option
+- [x] `occam` pack (Ponytail / lazy-senior): `AGENTS.md` + `occam-minimalism` skill + read-only `minimalism-reviewer` subagent + rules; profile `occam`
+- [x] `proof` pack (logical verification): `AGENTS.md` (rules P->Q, invariants, `INVARIANTS.md`, falsification, seeded property/exhaustive tests) + `proof-playbook` skill + read-only `falsifier` subagent; profile `proof`
+- [x] `static-checks` pack: opt-in `execute.after` plugin (`node --check` + forbidden-pattern scan for `eval(`, `new Function(`, `debugger`, `TODO`/`FIXME`), `static-checks-playbook` skill, `test/static-check.test.js` (6 tests); profile `static-checks`
+- [x] `rigor` composite pack/profile = `occam` + `proof` + `static-checks` (merged AGENTS.md, verbatim skills/agents/plugin)
+- [x] New discriminating tasks: `greenfield-expr-eval` (proof-oriented; seeded property/algebraic verifier; `INVARIANTS.md`; fixture 0 / reference 12/12), `greenfield-minimal-template` (minimalism-trap; source-size budget <= 40 non-empty lines; fixture 0 / reference 12/12), `greenfield-checksum-kit` (checksum/state-integrity; fixture 0 / reference 12/12)
+- [x] Update count assertions (profiles 9→13, tasks 8→11, greenfield 4→7), add `test/static-check.test.js` to npm test; full suite **79/79**, `validate` OK (13 profiles, 11 tasks)
 - [ ] Evaluation: baseline vs task `full` vs `occam`/`proof`/`static-checks`/`rigor` across tasks/models (pilot `--reps 1` then repeats); analyze with `report`/`recommend`
 - [ ] Document general-pack findings and limits in the README

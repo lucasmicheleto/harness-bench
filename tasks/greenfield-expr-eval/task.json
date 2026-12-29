@@ -1,0 +1,6 @@
+{
+  "id": "greenfield-expr-eval",
+  "title": "Deterministic integer expression evaluator with invariants",
+  "kind": "greenfield",
+  "promptFile": "PROMPT.md"
+}

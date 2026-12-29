@@ -1,0 +1,1 @@
+Implement the `template-kit` library described in `README.md`. Create `src/template.js` exporting the named function `render(template, data)`. Keep the implementation minimal (source brevity budget in README) and use pure Node.js (no external dependencies).

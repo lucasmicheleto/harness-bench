@@ -1,0 +1,6 @@
+{
+  "id": "greenfield-checksum-kit",
+  "title": "Checksums and manifest integrity kit",
+  "kind": "greenfield",
+  "promptFile": "PROMPT.md"
+}

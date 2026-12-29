@@ -1,0 +1,1 @@
+Implement the `expr-kit` library described in `README.md`. Create `src/expr.js` exporting the named function `evaluate(expr)`, and document the invariants/proof obligations in `INVARIANTS.md`. Use pure Node.js (no external dependencies) and do not use `eval` or `new Function`.

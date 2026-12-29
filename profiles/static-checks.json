@@ -1,0 +1,7 @@
+{
+  "id": "static-checks",
+  "name": "Static checks",
+  "description": "General zero-dep static checks: node --check + forbidden-pattern scan via opt-in execute.after plugin.",
+  "components": [],
+  "overlayDir": "harness-packs/static-checks"
+}

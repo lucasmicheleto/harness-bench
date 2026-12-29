@@ -1,0 +1,1 @@
+{ "id": "occam", "name": "Occam", "description": "General minimal-code pack: instructions + minimalism skill + reviewer subagent.", "components": [], "overlayDir": "harness-packs/occam" }

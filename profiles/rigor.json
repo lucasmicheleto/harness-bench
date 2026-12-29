@@ -1,0 +1,1 @@
+{ "id": "rigor", "name": "Rigor", "description": "Composite general rigor pack: occam (minimalism) + proof (logical verification) + static-checks (zero-dep static checks).", "components": [], "overlayDir": "harness-packs/rigor" }
