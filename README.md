@@ -14,6 +14,8 @@ Each run executes [OpenCode](https://opencode.ai) in an isolated workspace, with
 
 Directional results from the first model matrix (OpenCode v2.6.7, Alibaba Token Plan, 6 DeepSeek models, `--reps 1` — single runs, not statistically significant).
 
+![harness-bench key findings](assets/key-findings.png)
+
 **1. Efficient models do not benefit from the harness on simple/mid tasks — they benefit when the task is complex or ambiguous.**
 
 - On simple/mid greenfield tasks (`greenfield-word-count`, `greenfield-csv-summary`), every available model reached 100% score without a harness (ceiling effect). On `greenfield-csv-summary`, adding the `full` harness was mostly pure overhead for already-efficient models — same 100% score at a much higher cost:
