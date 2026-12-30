@@ -28,6 +28,32 @@ This file records evidence gathered in the project. A check that was not run mus
 - **PASS** — `node bin/harness-bench.js validate`: 13 profiles and 11 tasks validated.
 - **NOT RUN** — post-fix model run of `greenfield-interval-overlap`; no evaluation was executed as part of this task change.
 
+## 2026-12-30 — complete bias all-profile evaluation (Alibaba flash 1214)
+
+**Scope:** run all 13 profiles on both bias tasks with the single benchmark model `alibaba-token-plan/deepseek-v4.1-flash-1214` (one foreground run at a time, out `.harness-bench/results-alibaba-bias`). Each run used:
+`node bin/harness-bench.js run --task <bias-wason-audit|bias-blanket-tradeoff> --profile <profile> --model alibaba-token-plan/deepseek-v4.1-flash-1214 --reps 1 --timeout 480000 --max-steps 25 --max-tool-calls 35 --heartbeat 10 --out .harness-bench/results-alibaba-bias`
+
+**Result:** 26/26 runs status `ok`, score 100.0% (all checks; 0 failed checks).
+
+| Profile | Wason tokens / time / status | Blanket tokens / time / status |
+|---|---|---|
+| baseline | 128,369 / 83s / ok | 128,832 / 81s / ok |
+| instructions | 122,943 / 87s / ok | 124,300 / 55s / ok |
+| skills | 164,463 / 78s / ok | 241,929 / 112s / ok |
+| agents | 135,095 / 159s / ok | 196,805 / 88s / ok |
+| rules | 107,637 / 117s / ok | 201,772 / 122s / ok |
+| full | 95,555 / 64s / ok | 129,617 / 58s / ok |
+| validation | 218,562 / 138s / ok | 243,358 / 175s / ok |
+| karpathy-bias | 132,483 / 53s / ok | 179,019 / 90s / ok |
+| post-edit-hook | 120,356 / 70s / ok | 257,933 / 101s / ok |
+| occam | 156,866 / 135s / ok | 168,500 / 110s / ok |
+| proof | 313,598 / 161s / ok | 299,309 / 273s / ok |
+| static-checks | 107,450 / 84s / ok | 166,261 / 85s / ok |
+| rigor | 222,986 / 166s / ok | 292,362 / 92s / ok |
+
+- **NOTE** — `skill=1` in Wason full/proof and Blanket skills/full/proof; `subagent=1` in validation both tasks; hidden glob only in Wason full.
+- **FREE-MODEL PARTIAL (quota exceeded)** — `opencode/deepseek-v4.1-flash-free` (`results-opencode-free-bias`) completed both baselines (100% ok), Wason instructions/skills/agents/rules/full (all 100% ok), and Wason validation (score 100% but status `agent-error` due free quota); remaining free runs abandoned per user, continued on Alibaba flash only.
+
 ## 2026-12-30 — bias tasks with free model (`opencode/deepseek-v4.1-flash-free`)
 
 **Scope:** test the bias tasks themselves at `baseline` using only the opencode free flash model (out `.harness-bench/results-opencode-free-bias`).
