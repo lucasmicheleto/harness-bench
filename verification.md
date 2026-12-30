@@ -20,6 +20,14 @@ This file records evidence gathered in the project. A check that was not run mus
 - **PASS** — PowerShell verification confirmed the rule in `%USERPROFILE%\.config\opencode\AGENTS.md` and `<home>\.config\opencode\AGENTS.md`.
 - **PASS** — `git --no-pager diff --check -- agents.md`: exit code zero.
 
+## 2026-12-30 — fix `greenfield-interval-overlap` `end === start` inconsistency
+
+**Scope:** align the README with the verifier by mandating full-day semantics for `end === start`.
+
+- **PASS** — `node --test test/*.test.js`: 79 tests passed, 0 failed.
+- **PASS** — `node bin/harness-bench.js validate`: 13 profiles and 11 tasks validated.
+- **NOT RUN** — post-fix model run of `greenfield-interval-overlap`; no evaluation was executed as part of this task change.
+
 ## 2026-12-28 — post-edit hook task
 
 **Scope:** implement the opt-in post-edit syntax verification profile in OpenCode.
