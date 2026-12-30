@@ -28,6 +28,14 @@ This file records evidence gathered in the project. A check that was not run mus
 - **PASS** — `node bin/harness-bench.js validate`: 13 profiles and 11 tasks validated.
 - **NOT RUN** — post-fix model run of `greenfield-interval-overlap`; no evaluation was executed as part of this task change.
 
+## 2026-12-30 — bias tasks with free model (`opencode/deepseek-v4.1-flash-free`)
+
+**Scope:** test the bias tasks themselves at `baseline` using only the opencode free flash model (out `.harness-bench/results-opencode-free-bias`).
+
+- **PASS** — `node bin/harness-bench.js run --task bias-wason-audit --profile baseline --model opencode/deepseek-v4.1-flash-free --reps 1 --timeout 480000 --max-steps 25 --max-tool-calls 35 --heartbeat 10 --out .harness-bench/results-opencode-free-bias`: score 100.0% (all checks), 117,018 tokens, 120.3s, 9 steps, status ok, 0 failed checks.
+- **PASS** — `node bin/harness-bench.js run --task bias-blanket-tradeoff --profile baseline --model opencode/deepseek-v4.1-flash-free --reps 1 --timeout 480000 --max-steps 25 --max-tool-calls 35 --heartbeat 10 --out .harness-bench/results-opencode-free-bias`: score 100.0% (all checks), 167,700 tokens, 165.3s, 12 steps, status ok, 0 failed checks.
+- **NOTE** — both runs had `skill=0`, hidden glob absent, `subagent=0`; both tasks pass at baseline on this model.
+
 ## 2026-12-30 — post-fix all-profile evaluation on `greenfield-interval-overlap`
 
 **Scope:** run the six evaluation profiles on the fixed task with opencode v2.7.0 and `alibaba-token-plan/deepseek-v4.1-flash-1214` (one foreground run per profile, out `.harness-bench/results-en-fixed-profiles`).
