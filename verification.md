@@ -28,6 +28,17 @@ This file records evidence gathered in the project. A check that was not run mus
 - **PASS** — `node bin/harness-bench.js validate`: 13 profiles and 11 tasks validated.
 - **NOT RUN** — post-fix model run of `greenfield-interval-overlap`; no evaluation was executed as part of this task change.
 
+## 2026-12-30 — post-fix all-profile evaluation on `greenfield-interval-overlap`
+
+**Scope:** run the six evaluation profiles on the fixed task with opencode v2.7.0 and `alibaba-token-plan/deepseek-v4.1-flash-1214` (one foreground run per profile, out `.harness-bench/results-en-fixed-profiles`).
+
+- **PASS (score)** — `node bin/harness-bench.js run --task greenfield-interval-overlap --profile baseline --model alibaba-token-plan/deepseek-v4.1-flash-1214 --reps 1 --timeout 480000 --max-steps 25 --max-tool-calls 35 --heartbeat 10 --out .harness-bench/results-en-fixed-profiles`: score 100.0% (12/12), 218,880 tokens, 101.0s, 14 steps, status ok.
+- **PASS (score)** — same command with `--profile full`: score 100.0% (12/12), 300,925 tokens, 125.6s, 14 steps, status ok.
+- **PASS (score)** — same command with `--profile occam`: score 100.0% (12/12), 140,536 tokens, 94.8s, 8 steps, status ok.
+- **VERIFY PASS / EXECUTION BUDGET EXCEEDED** — same command with `--profile proof`: score 100.0% (12/12), 730,281 tokens, 236.9s, 21 steps, `skill=1`, `subagent=1`; status `budget-exceeded` (36 tool calls > 35 max) and diagnosis planning/repeated edits, so report success metric is 0.0%.
+- **PASS (score)** — same command with `--profile static-checks`: score 100.0% (12/12), 94,280 tokens, 81.0s, 7 steps, status ok.
+- **PASS (score)** — same command with `--profile rigor`: score 100.0% (12/12), 186,638 tokens, 97.3s, 11 steps, status ok.
+
 ## 2026-12-30 — post-fix EN full single run
 
 **Scope:** confirm the `greenfield-interval-overlap` README fix with one real-model run.
