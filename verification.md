@@ -28,6 +28,13 @@ This file records evidence gathered in the project. A check that was not run mus
 - **PASS** — `node bin/harness-bench.js validate`: 13 profiles and 11 tasks validated.
 - **NOT RUN** — post-fix model run of `greenfield-interval-overlap`; no evaluation was executed as part of this task change.
 
+## 2026-12-30 — post-fix EN full single run
+
+**Scope:** confirm the `greenfield-interval-overlap` README fix with one real-model run.
+
+- **PASS** — `node bin/harness-bench.js run --task greenfield-interval-overlap --profile full --model alibaba-token-plan/deepseek-v4.1-flash-1214 --reps 1 --timeout 480000 --max-steps 25 --max-tool-calls 35 --heartbeat 10 --out .harness-bench/results-en-fixed`: score 100.0% (12/12 checks, `midnight wrap and full day` and `free gaps` now pass), 285,777 tokens, 14 steps, run `20261230T143636Z-greenfield-interval-overlap-full-r1`; `skill=1`, hidden glob absent, `subagent=0`.
+- **ENVIRONMENT NOTE** — the run reported wall duration 8462.9s with heartbeat gaps of ~4237s and ~8461s; progress only reached ~100s of active steps, so the duration reflects an environment/session pause, not active model work (tokens and steps are in line with prior ~2-minute runs).
+
 ## 2026-12-28 — post-edit hook task
 
 **Scope:** implement the opt-in post-edit syntax verification profile in OpenCode.
