@@ -28,6 +28,20 @@ This file records evidence gathered in the project. A check that was not run mus
 - **PASS** — `node bin/harness-bench.js validate`: 13 profiles and 11 tasks validated.
 - **NOT RUN** — post-fix model run of `greenfield-interval-overlap`; no evaluation was executed as part of this task change.
 
+## 2026-12-30 — complete `greenfield-interval-overlap` 13-profile matrix (Alibaba flash 1214)
+
+**Scope:** finish the post-fix interval-overlap matrix by running the 7 missing profiles with `alibaba-token-plan/deepseek-v4.1-flash-1214`, one foreground run at a time into existing `.harness-bench/results-en-fixed-profiles`. Each run used:
+`node bin/harness-bench.js run --task greenfield-interval-overlap --profile <profile> --model alibaba-token-plan/deepseek-v4.1-flash-1214 --reps 1 --timeout 480000 --max-steps 25 --max-tool-calls 35 --heartbeat 10 --out .harness-bench/results-en-fixed-profiles`
+
+- **PASS** — `instructions`: 100.0%, 216,952 tokens, 82.2s, ok.
+- **PASS** — `skills`: 100.0%, 256,686 tokens, 102.0s, ok.
+- **PASS** — `agents`: 100.0%, 166,248 tokens, 97.8s, ok.
+- **PASS** — `rules`: 100.0%, 132,373 tokens, 55.5s, ok.
+- **PASS** — `validation`: 100.0%, 290,071 tokens, 121.4s, ok.
+- **PASS** — `karpathy-bias`: 100.0%, 203,924 tokens, 103.6s, ok.
+- **PASS** — `post-edit-hook`: 100.0%, 230,786 tokens, 73.5s, ok.
+- **MATRIX RESULT** — all 13 profiles score 100.0% (0 failed checks); 12/13 status ok, `proof` status `budget-exceeded` (36 tool calls > 35). Baseline: 218,880 tokens / 101.0s. Relative to baseline: `static-checks` -56.9% tok/-19.7% time; `rules` -39.5%/-45.1%; `occam` -35.8%/-6.1%; `agents` -24.0%/-3.2%; `instructions` -0.9%/-18.7%; `full` +37.5%/+24.3%; `proof` +233.6%/+134.5%.
+
 ## 2026-12-30 — mid-task `greenfield-expr-eval` all-profile evaluation (Alibaba flash 1214)
 
 **Scope:** run all 13 profiles on `greenfield-expr-eval` with `alibaba-token-plan/deepseek-v4.1-flash-1214` (one foreground run at a time, out `.harness-bench/results-alibaba-expr-eval`), reporting token/time deltas relative to baseline. Each run used:
