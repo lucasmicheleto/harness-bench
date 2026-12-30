@@ -28,6 +28,31 @@ This file records evidence gathered in the project. A check that was not run mus
 - **PASS** — `node bin/harness-bench.js validate`: 13 profiles and 11 tasks validated.
 - **NOT RUN** — post-fix model run of `greenfield-interval-overlap`; no evaluation was executed as part of this task change.
 
+## 2026-12-30 — mid-task `greenfield-expr-eval` all-profile evaluation (Alibaba flash 1214)
+
+**Scope:** run all 13 profiles on `greenfield-expr-eval` with `alibaba-token-plan/deepseek-v4.1-flash-1214` (one foreground run at a time, out `.harness-bench/results-alibaba-expr-eval`), reporting token/time deltas relative to baseline. Each run used:
+`node bin/harness-bench.js run --task greenfield-expr-eval --profile <profile> --model alibaba-token-plan/deepseek-v4.1-flash-1214 --reps 1 --timeout 480000 --max-steps 25 --max-tool-calls 35 --heartbeat 10 --out .harness-bench/results-alibaba-expr-eval`
+
+**Result:** 13/13 runs score 100.0% (all checks, 0 failed checks); 12 status `ok`, `proof` status `budget-exceeded`.
+
+| Profile | Score | Tokens (Δ vs baseline) | Time (Δ vs baseline) | Steps | Status |
+|---|---:|---:|---:|---:|---|
+| baseline | 100.0% | 115,074 (0.0%) | 64.9s (0.0%) | 8 | ok |
+| instructions | 100.0% | 100,190 (-12.9%) | 60.7s (-6.4%) | 8 | ok |
+| skills | 100.0% | 239,547 (+108.2%) | 130.8s (+101.6%) | 14 | ok |
+| agents | 100.0% | 66,900 (-41.9%) | 27.4s (-57.8%) | 6 | ok |
+| rules | 100.0% | 209,298 (+81.9%) | 102.6s (+58.1%) | 12 | ok |
+| full | 100.0% | 284,100 (+146.9%) | 116.8s (+80.0%) | 14 | ok |
+| validation | 100.0% | 330,017 (+186.8%) | 160.0s (+146.6%) | 16 | ok |
+| karpathy-bias | 100.0% | 599,863 (+421.3%) | 167.5s (+158.1%) | 22 | ok |
+| post-edit-hook | 100.0% | 119,020 (+3.4%) | 43.8s (-32.5%) | 9 | ok |
+| occam | 100.0% | 68,038 (-40.9%) | 42.7s (-34.2%) | 6 | ok |
+| proof | 100.0% | 683,123 (+493.6%) | 203.1s (+213.0%) | 24 | budget-exceeded (36 tool calls > 35) |
+| static-checks | 100.0% | 119,889 (+4.2%) | 61.9s (-4.5%) | 8 | ok |
+| rigor | 100.0% | 343,381 (+198.4%) | 113.9s (+75.6%) | 13 | ok |
+
+- **NOTE** — `proof` exceeded max-tool-calls by one and was marked `budget-exceeded` (diagnosis layer control) despite all verification checks passing; `skill` calls: `skills`=1, `full`=1, `proof`=1, `rigor`=3; hidden glob in `skills` and `post-edit-hook`; no subagents except `validation`=1.
+
 ## 2026-12-30 — complete bias all-profile evaluation (Alibaba flash 1214)
 
 **Scope:** run all 13 profiles on both bias tasks with the single benchmark model `alibaba-token-plan/deepseek-v4.1-flash-1214` (one foreground run at a time, out `.harness-bench/results-alibaba-bias`). Each run used:
