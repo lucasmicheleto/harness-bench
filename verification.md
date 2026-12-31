@@ -173,3 +173,35 @@ ode bin/harness-bench.js run --task <task> --profile <profile> --model alibaba-t
 - **PASS** — count assertions updated to 13 tasks (greenfield 8, brownfield 3, bias 2); validate OK (13 profiles, 13 tasks); node --test test/*.test.js 79/79.
 - **RESULT** — greenfield-money-allocate baseline (flash-1214): score 62.5%, status budget-exceeded (36>35), 679,971 tokens / 184.1s.
 - **RESULT** — greenfield-money-allocate instructions (flash-1214): score 100.0%, ok, 359,863 tokens / 135.1s. Discrimination confirmed: baseline 62.5% -> instructions 100%.
+
+### greenfield-money-allocate profile results (flash-1214, better-than-full overall set)
+
+| Profile | Score | Status | Tokens | Time |
+|---|---:|---|---:|---:|
+| baseline | 62.5% | budget-exceeded | 679,971 | 184.1s |
+| instructions | 100.0% | ok | 359,863 | 135.1s |
+| skills | 100.0% | budget-exceeded | 503,786 | 2931.1s (sleep) |
+| agents | 100.0% | ok | 128,137 | 63.9s |
+| rules | 62.5% | ok | 276,248 | 93.9s |
+| occam | 62.5% | ok | 123,057 | 65.7s |
+| static-checks | 62.5% | ok | 89,602 | 49.4s |
+
+Convention-carrying profiles (instructions, skills, agents) reach 100%; non-carrying profiles (rules, occam, static-checks) stay at baseline 62.5%. post-edit-hook pending.
+
+### brownfield-cart-repair profile results (flash-1214, better-than-full overall set)
+
+| Profile | Score | Status | Tokens (Δ vs baseline) | Time (Δ) |
+|---|---:|---|---:|---:|
+| baseline | 80.0% | ok | 260,442 (+0.0%) | 131.0s (+0.0%) |
+| instructions | 100.0% | ok | 164,705 (-36.8%) | 120.3s (-8.1%) |
+| skills | 100.0% | ok | 233,461 (-10.4%) | 85.0s (-35.1%) |
+| agents | 100.0% | ok | 104,782 (-59.8%) | 75.6s (-42.3%) |
+| rules | 80.0% | ok | 159,847 (-38.6%) | 100.5s (-23.3%) |
+| occam | 80.0% | ok | 256,057 (-1.7%) | 100.9s (-23.0%) |
+| static-checks | 80.0% | ok | 283,302 (+8.8%) | 119.3s (-8.9%) |
+| post-edit-hook | 80.0% | budget-exceeded | 354,669 (+36.2%) | 146.4s (+11.8%) |
+
+Convention-carrying profiles (instructions, skills, agents) reach 100%; non-carrying profiles stay at baseline 80%. `instructions` improves score (+20 pts) AND cuts tokens (-36.8%); `agents` is the cheapest 100% (-59.8% tokens).
+
+### Conclusion (discriminating tasks)
+Both new tasks confirm the mechanism: when the verifier enforces conventions that the workspace README leaves open and only the task harness states, baseline scores below 100% (money 62.5%, cart 80%) and convention-carrying profiles (instructions/skills/agents) reach 100%. General packs that were cheaper than `full` on the previous saturated benchmark (occam/static-checks/post-edit-hook/rules) do NOT improve score here because they carry no task-specific conventions — they match baseline. This reproduces the pre-fix interval-overlap effect deliberately and shows harness value is knowledge/task-dependent, not universal. Money skills/post-edit-hook wall times (2931s/2009s) include laptop sleep pauses; token counts are the reliable cost signal.
