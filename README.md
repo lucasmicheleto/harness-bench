@@ -1,3 +1,5 @@
+![Harness conclusions: usually worse, asymmetric costs, and task-dependent best pack](assets/conclusions.png)
+
 # harness-bench
 
 [![CI](https://github.com/lucasmicheleto/harness-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasmicheleto/harness-bench/actions/workflows/ci.yml)
