@@ -9,7 +9,7 @@ Each run executes [OpenCode](https://opencode.ai) in an isolated workspace with 
 Across 7 tasks × 13 profiles (84 non-baseline profile–task comparisons) on `alibaba-token-plan/deepseek-v4.1-flash-1214`, every run scored 100%, so harnesses changed only cost and time — and they usually made it worse:
 
 - 67% of cells cost more than baseline
-- losses exceeded +100% in 28/84 cells
+- losses exceeded +100% in 28/84 cells; average gain across the 28 improving cells: -20.4%
 - the best profile depended on task complexity
 
 Results are directional (`--reps 1`, no statistical significance yet).
