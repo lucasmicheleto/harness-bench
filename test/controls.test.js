@@ -14,7 +14,7 @@ const tasksDir = path.join(ROOT_DIR, 'tasks');
 // verifier; if it passes, the task is trivial/broken or the verifier does not discriminate.
 test('modelless control: initial fixtures fail the verifier', async () => {
   const tasks = await loadTasks(tasksDir);
-  assert.equal(tasks.length, 11);
+  assert.equal(tasks.length, 13);
   for (const task of tasks) {
     const tmp = await fs.mkdtemp(path.join(os.tmpdir(), `hb-ctrl-${task.id}-`));
     try {

@@ -35,7 +35,7 @@ test('help shows commands and task kinds', async () => {
 test('validate returns OK for the project', async () => {
   const res = await runCli(['validate']);
   assert.equal(res.code, 0);
-  assert.match(res.stdout, /OK: 13 profiles, 11 tasks/);
+  assert.match(res.stdout, /OK: 13 profiles, 13 tasks/);
   assert.equal(res.stderr.trim(), '');
 });
 
@@ -44,7 +44,7 @@ test('list --json lists profiles, tasks and components', async () => {
   assert.equal(res.code, 0);
   const data = JSON.parse(res.stdout);
   assert.equal(data.profiles.length, 13);
-  assert.equal(data.tasks.length, 11);
+  assert.equal(data.tasks.length, 13);
   assert.ok(data.profiles.some((p) => p.id === 'karpathy-bias'));
   assert.ok(data.profiles.some((p) => p.id === 'validation'));
   assert.ok(data.profiles.some((p) => p.id === 'post-edit-hook'));

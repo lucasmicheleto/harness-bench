@@ -1,0 +1,6 @@
+{
+  "id": "brownfield-cart-repair",
+  "title": "Repair a messy cart/pricing codebase from vague symptoms",
+  "kind": "brownfield",
+  "promptFile": "PROMPT.md"
+}

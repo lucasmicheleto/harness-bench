@@ -163,3 +163,13 @@ ode bin/harness-bench.js run --task <task> --profile <profile> --model alibaba-t
 - **PASS** — `node bin/harness-bench.js validate`: 13 profiles, 11 tasks.
 - **PASS** — `node --test test/*.test.js`: 79 tests passed, 0 failed.
 - **PASS** — `git diff --check`: clean; `assets/conclusions.png` present (2560x1700); README 104 lines.
+
+## 2026-12-31 — discriminating tasks (harness changes score), flash-1214
+
+**Scope:** create tasks where baseline < 100% and a harness profile reaches 100%. Mechanism: README leaves conventions open with convention-agnostic examples; verifier enforces non-default conventions stated in the task harness. Profile selection per user: run only profiles better than full on the previous OVERALL metric (post-edit-hook, baseline, rules, occam, static-checks, agents, instructions, skills).
+
+- **PASS** — greenfield-money-allocate calibration: fixture 0/8 (score 0), reference 8/8 (score 1.0). roundCents=round-half-to-even; allocate=largest-remainder tie lower index; required ASSUMPTIONS.md.
+- **PASS** — brownfield-cart-repair calibration: buggy fixture 2/8 (score 0.1333), fixed reference 8/8 (score 1.0). Messy codebase + vague ISSUES.md; verifier enforces half-to-even, discounted tax/shipping base, cap, validation, immutability, REPAIRS.md.
+- **PASS** — count assertions updated to 13 tasks (greenfield 8, brownfield 3, bias 2); validate OK (13 profiles, 13 tasks); node --test test/*.test.js 79/79.
+- **RESULT** — greenfield-money-allocate baseline (flash-1214): score 62.5%, status budget-exceeded (36>35), 679,971 tokens / 184.1s.
+- **RESULT** — greenfield-money-allocate instructions (flash-1214): score 100.0%, ok, 359,863 tokens / 135.1s. Discrimination confirmed: baseline 62.5% -> instructions 100%.

@@ -1,0 +1,6 @@
+{
+  "id": "greenfield-money-allocate",
+  "title": "Cent rounding and proportional allocation (convention-sensitive)",
+  "kind": "greenfield",
+  "promptFile": "PROMPT.md"
+}

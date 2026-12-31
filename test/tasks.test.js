@@ -15,12 +15,12 @@ async function tempDir(prefix) {
   return fs.mkdtemp(path.join(os.tmpdir(), prefix));
 }
 
-test('loadTasks loads the 11 tasks and valid kinds', async () => {
+test('loadTasks loads the 13 tasks and valid kinds', async () => {
   const tasks = await loadTasks(tasksDir);
-  assert.equal(tasks.length, 11);
+  assert.equal(tasks.length, 13);
   const kinds = tasks.map((t) => t.kind);
-  assert.equal(kinds.filter((k) => k === 'greenfield').length, 7);
-  assert.equal(kinds.filter((k) => k === 'brownfield').length, 2);
+  assert.equal(kinds.filter((k) => k === 'greenfield').length, 8);
+  assert.equal(kinds.filter((k) => k === 'brownfield').length, 3);
   assert.equal(kinds.filter((k) => k === 'bias').length, 2);
   for (const t of tasks) {
     assert.ok(t.prompt.length > 0);
@@ -32,8 +32,8 @@ test('selectTasks filters by id and kind:', async () => {
   const tasks = await loadTasks(tasksDir);
   assert.deepEqual(selectTasks(tasks, ['kind:bias']).map((t) => t.id), ['bias-blanket-tradeoff', 'bias-wason-audit']);
   assert.deepEqual(selectTasks(tasks, ['greenfield-slugify', 'kind:bias']).map((t) => t.id), ['greenfield-slugify', 'bias-blanket-tradeoff', 'bias-wason-audit']);
-  assert.equal(selectTasks(tasks, ['all']).length, 11);
-  assert.equal(selectTasks(tasks, []).length, 11);
+  assert.equal(selectTasks(tasks, ['all']).length, 13);
+  assert.equal(selectTasks(tasks, []).length, 13);
   assert.throws(() => selectTasks(tasks, ['does-not-exist']), /Unknown task/);
   assert.throws(() => selectTasks(tasks, ['kind:foo']), /unknown kind/);
 });
