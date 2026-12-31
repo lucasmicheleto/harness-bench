@@ -205,3 +205,36 @@ Convention-carrying profiles (instructions, skills, agents) reach 100%; non-carr
 
 ### Conclusion (discriminating tasks)
 Both new tasks confirm the mechanism: when the verifier enforces conventions that the workspace README leaves open and only the task harness states, baseline scores below 100% (money 62.5%, cart 80%) and convention-carrying profiles (instructions/skills/agents) reach 100%. General packs that were cheaper than `full` on the previous saturated benchmark (occam/static-checks/post-edit-hook/rules) do NOT improve score here because they carry no task-specific conventions — they match baseline. This reproduces the pre-fix interval-overlap effect deliberately and shows harness value is knowledge/task-dependent, not universal. Money skills/post-edit-hook wall times (2931s/2009s) include laptop sleep pauses; token counts are the reliable cost signal.
+
+## 2026-12-31 — discriminating tasks on local Qwen3.5-4B (better-than-full overall set)
+
+**Scope:** run the same two discriminating tasks with the better-than-full overall profile set (baseline, instructions, skills, agents, rules, occam, static-checks, post-edit-hook) on `local/qwen3.5-4b` (Qwen3.5-4B Q4_K_M, llama-server RTX 3050, baseURL http://172.19.112.1:8090/v1 from WSL). Out `.harness-bench/results-local-disc`. User rule: do not run profiles worse than full (karpathy-bias/validation/rigor/proof reserved for specific scenarios).
+
+### greenfield-money-allocate LOCAL (baseline 434,854 tok / 369.2s, score 31.3%)
+
+| Profile | Score | Status | Tokens (Δ) | Time (Δ) |
+|---|---:|---|---:|---:|
+| baseline | 31.3% | budget-exceeded | 434,854 (+0.0%) | 369.2s (+0.0%) |
+| instructions | 50.0% | budget-exceeded | 456,655 (+5.0%) | 391.0s (+5.9%) |
+| skills | 62.5% | ok | 384,844 (-11.5%) | 248.1s (-32.8%) |
+| agents | 62.5% | ok | 328,258 (-24.5%) | 241.6s (-34.6%) |
+| rules | 62.5% | ok | 256,088 (-41.1%) | 213.5s (-42.2%) |
+| occam | 50.0% | budget-exceeded | 382,254 (-12.1%) | 313.3s (-15.1%) |
+| static-checks | 31.3% | budget-exceeded | 419,361 (-3.6%) | 234.7s (-36.4%) |
+| post-edit-hook | 50.0% | ok | 197,558 (-54.6%) | 163.1s (-55.8%) |
+
+### brownfield-cart-repair LOCAL (baseline 303,019 tok / 172.7s, score 40.0%)
+
+| Profile | Score | Status | Tokens (Δ) | Time (Δ) |
+|---|---:|---|---:|---:|
+| baseline | 40.0% | budget-exceeded | 303,019 (+0.0%) | 172.7s (+0.0%) |
+| instructions | 60.0% | budget-exceeded | 431,464 (+42.4%) | 237.6s (+37.6%) |
+| skills | 46.7% | ok | 222,660 (-26.5%) | 231.9s (+34.3%) |
+| agents | 13.3% | budget-exceeded | 316,275 (+4.4%) | 212.6s (+23.1%) |
+| rules | 13.3% | budget-exceeded | 302,392 (-0.2%) | 85.9s (-50.3%) |
+| occam | 13.3% | budget-exceeded | 364,180 (+20.2%) | 247.1s (+43.0%) |
+| static-checks | 33.3% | ok | 234,040 (-22.8%) | 141.1s (-18.3%) |
+| post-edit-hook | 26.7% | budget-exceeded | 354,079 (+16.9%) | 208.6s (+20.7%) |
+
+### Conclusion (local vs Alibaba)
+Local Qwen3.5-4B never reaches 100% on either task (max money 62.5%, cart 60.0%), unlike Alibaba flash where convention-carrying profiles hit 100%. Harness still raises score modestly (money 31.3% -> 62.5% via skills/agents/rules; cart 40% -> 60% via instructions) but the weak model plateaus below 100% and frequently hits budget-exceeded; some profiles even regress (cart agents/rules/occam 13.3% < baseline 40%). This supports the capability-matched hypothesis: a harness only helps when the model is capable enough to exploit it; below that capability threshold it adds overhead or noise rather than correctness.
