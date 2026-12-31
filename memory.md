@@ -144,3 +144,4 @@
 - [2026-12-31 12:10] Created ssets/conclusions.png (2560x1700 PNG rendered via local HTML/Edge headless, 1280x850 CSS @2x) with rephrased conclusions and readable large text; placed at the very top of README.md before # harness-bench title/short description.
 - [2026-12-31 12:15] Moved the conclusions image in README.md from the very top to just below the title/short description (before ## Key findings), per user request.
 - [2026-12-31 12:18] Removed old chart ssets/key-findings.png and its README reference; kept ssets/conclusions.png.
+- [2026-12-31 12:22] Removed entire ## Local models (2026-12-28) section (tables and diagnosis) from README per user; kept local provider env-var mention in Usage.
