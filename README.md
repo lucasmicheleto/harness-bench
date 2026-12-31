@@ -1,5 +1,3 @@
-![Harness conclusions: usually worse, asymmetric costs, and task-dependent best pack](assets/conclusions.png)
-
 # harness-bench
 
 [![CI](https://github.com/lucasmicheleto/harness-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasmicheleto/harness-bench/actions/workflows/ci.yml)
@@ -11,6 +9,8 @@ Reproducible benchmark to measure the effect of **agent harnesses** (instruction
 - **Effectiveness** — weighted score of verifier checks and overall success (all checks).
 
 Each run executes [OpenCode](https://opencode.ai) in an isolated workspace, with the task harness applied according to the selected **profile**, and verifies the result with deterministic checks in pure Node.
+
+![Harness conclusions: usually worse, asymmetric costs, and task-dependent best pack](assets/conclusions.png)
 
 ## Key findings (Alibaba DeepSeek runs, 2026-12-29)
 
