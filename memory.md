@@ -143,3 +143,4 @@
 - [2026-12-31 12:03] Cross-model baseline-vs-full data is sparse/older and confounded: interval pre-fix full lifted 1214/1017/0731 (66.7%->100%), pro (41.7%->75%), left flash/pro-0813 at 66.7%; local slugify mostly 0% both or regressions, qwen3.5-4b 0%->100% (timeout); free flash A/B mixed by task. Model-reasoning-level correlation remains provisional; needs controlled multi-model experiment.
 - [2026-12-31 12:10] Created ssets/conclusions.png (2560x1700 PNG rendered via local HTML/Edge headless, 1280x850 CSS @2x) with rephrased conclusions and readable large text; placed at the very top of README.md before # harness-bench title/short description.
 - [2026-12-31 12:15] Moved the conclusions image in README.md from the very top to just below the title/short description (before ## Key findings), per user request.
+- [2026-12-31 12:18] Removed old chart ssets/key-findings.png and its README reference; kept ssets/conclusions.png.
