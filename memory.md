@@ -145,3 +145,4 @@
 - [2026-12-31 12:15] Moved the conclusions image in README.md from the very top to just below the title/short description (before ## Key findings), per user request.
 - [2026-12-31 12:18] Removed old chart ssets/key-findings.png and its README reference; kept ssets/conclusions.png.
 - [2026-12-31 12:22] Removed entire ## Local models (2026-12-28) section (tables and diagnosis) from README per user; kept local provider env-var mention in Usage.
+- [2026-12-31 12:30] Rewrote README as abstract-style 104-line overview with only relevant data: title/badge, abstract, conclusions chart, key findings (67%% worse, 28/84 >+100%% loss, max +602.5%% vs best -60.2%%, tier bests), quick start, compact design/profiles/tasks, metrics/reproducibility, limitations, development. Removed outdated 2026-12-29 tables, initial pilot, review-guide sections, progress/env/anatomy details; validate OK (13 profiles/11 tasks), tests 79/79.

@@ -155,3 +155,11 @@ ode bin/harness-bench.js run --task <task> --profile <profile> --model alibaba-t
 - **PASS** — Alibaba Blanket static-checks: 100.0%, 163,671 tokens, 101.0s, ok.
 - **PASS** — Alibaba Blanket igor: 100.0%, 167,145 tokens, 98.0s, ok.
 - **MATRIX RESULT** — .harness-bench/results-opencode-free-bias has 13/13 profiles for both bias tasks (Wason all free; Blanket 6 free + 7 Alibaba), all score 100.0%; mixed-model caveat.
+
+## 2026-12-31 — README condensed to abstract-style overview
+
+**Scope:** rewrite `README.md` to keep only the most relevant data (current 7-task Alibaba flash-1214 findings, conclusions chart below title/description, compact reference tables), removing outdated pilot/findings/review sections.
+
+- **PASS** — `node bin/harness-bench.js validate`: 13 profiles, 11 tasks.
+- **PASS** — `node --test test/*.test.js`: 79 tests passed, 0 failed.
+- **PASS** — `git diff --check`: clean; `assets/conclusions.png` present (2560x1700); README 104 lines.
