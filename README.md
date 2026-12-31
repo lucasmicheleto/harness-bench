@@ -2,7 +2,17 @@
 
 [![CI](https://github.com/lucasmicheleto/harness-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasmicheleto/harness-bench/actions/workflows/ci.yml)
 
-**Abstract.** `harness-bench` is a reproducible benchmark for measuring how agent harnesses — instructions (`AGENTS.md`), skills, custom agents, and rules — affect token economy, speed, and correctness. Each run executes [OpenCode](https://opencode.ai) in an isolated workspace with a controlled harness profile and verifies the result with deterministic, dependency-free Node checks. Across 7 tasks × 13 profiles (84 non-baseline profile–task comparisons) on `alibaba-token-plan/deepseek-v4.1-flash-1214`, every run scored 100%, so harnesses changed only cost and time — and they usually made it worse: 67% of cells cost more than baseline, losses exceeded +100% in 28/84 cells, and the best profile depended on task complexity. Results are directional (`--reps 1`, no statistical significance yet).
+`harness-bench` is a reproducible benchmark for measuring how agent harnesses — instructions (`AGENTS.md`), skills, custom agents, and rules — affect token economy, speed, and correctness.
+
+Each run executes [OpenCode](https://opencode.ai) in an isolated workspace with a controlled harness profile and verifies the result with deterministic, dependency-free Node checks.
+
+Across 7 tasks × 13 profiles (84 non-baseline profile–task comparisons) on `alibaba-token-plan/deepseek-v4.1-flash-1214`, every run scored 100%, so harnesses changed only cost and time — and they usually made it worse:
+
+- 67% of cells cost more than baseline
+- losses exceeded +100% in 28/84 cells
+- the best profile depended on task complexity
+
+Results are directional (`--reps 1`, no statistical significance yet).
 
 ![Harness conclusions: usually worse, asymmetric costs, and task-dependent best pack](assets/conclusions.png)
 
@@ -35,7 +45,11 @@ node bin/harness-bench.js recommend --out <dir> --goal tokens|time   # model × 
 node bin/harness-bench.js status --out <dir>   # progress of a running batch
 ```
 
-`run` supports repeatable `--task` (id or `kind:greenfield|brownfield|bias`) and `--profile`, plus `--reps`, `--timeout`, `--max-steps`, `--max-tool-calls`, `--out`, `--baseline`, `--dry-run`. Budget limits produce status `budget-exceeded`. Raw runs live in `.harness-bench/results/runs/<runId>/{run.json,events.jsonl,stderr.log,verify.json}`; reports in `.harness-bench/results/{summary.json,report.md}`.
+`run` supports repeatable `--task` (id or `kind:greenfield|brownfield|bias`) and `--profile`, plus `--reps`, `--timeout`, `--max-steps`, `--max-tool-calls`, `--out`, `--baseline`, `--dry-run`.
+
+Budget limits produce status `budget-exceeded`.
+
+Raw runs live in `.harness-bench/results/runs/<runId>/{run.json,events.jsonl,stderr.log,verify.json}`; reports in `.harness-bench/results/{summary.json,report.md}`.
 
 ## Design
 
@@ -86,7 +100,9 @@ General packs (`occam`, `proof`, `static-checks`, `rigor`) are task-independent 
 - **Time:** wall time, active step time, average step time, first-text latency. **Process:** steps, tool calls, tools, cost.
 - **Effectiveness:** weighted verifier score; success requires `status=ok` and all checks passed.
 - Reports aggregate by model, kind, task, and profile with deltas vs. baseline, medians, sample SDs (`n<2` shown when insufficient), status distribution, and failure layer (`control`/`planning`/`execution`/`verification`/`memory`).
-- Each run uses an isolated temporary workspace and isolated `HOME`/`XDG_*` config (only auth data is shared); tasks are offline and deterministic. `validate`, `test/controls.test.js`, and `node --test test/*.test.js` cover configuration, verifiers, and no-model controls.
+- Each run uses an isolated temporary workspace and isolated `HOME`/`XDG_*` config (only auth data is shared); tasks are offline and deterministic.
+
+- `validate`, `test/controls.test.js`, and `node --test test/*.test.js` cover configuration, verifiers, and no-model controls.
 
 ## Limitations
 
