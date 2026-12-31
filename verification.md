@@ -128,3 +128,30 @@ This file records evidence gathered in the project. A check that was not run mus
 - **PASS** — `test/tasks.test.js` confirms that the opt-in overlay copies the plugin/helper and that the baseline copies neither.
 - **PASS** — smoke test ran OpenCode v2.6.7 with the real plugin and the `edit` tool, using a fake OpenAI-compatible provider on `127.0.0.1`; the tool response included the path and the `SyntaxError` from `node --check`. No external model was called.
 - **ENVIRONMENT LIMITATION** — the local llama-server on `127.0.0.1:8090` was not running; the smoke test used a temporary local server that answered OpenCode without accessing the external network.
+
+## 2026-12-31 — low/low-mid complexity matrices (Alibaba flash 1214) and complexity split
+
+**Scope:** complete 13-profile matrices for greenfield-word-count (low), greenfield-slugify (low), greenfield-csv-summary (low-mid), one foreground run at a time into .harness-bench/results-alibaba-low-mid (39 runs total; csv-summary rigor rerun after a server restart interrupted the first attempt). Each run used:
+ode bin/harness-bench.js run --task <task> --profile <profile> --model alibaba-token-plan/deepseek-v4.1-flash-1214 --reps 1 --timeout 480000 --max-steps 25 --max-tool-calls 35 --heartbeat 10 --out .harness-bench/results-alibaba-low-mid
+- **PASS** — all 39 runs scored 100.0% (0 failed checks); 38 status ok, greenfield-slugify/proof status udget-exceeded (36 tool calls > 35; 999,725 tokens, 251.4s).
+- **BASELINES** — word-count 52,737 tokens / 13.8s; slugify 103,546 / 57.2s; csv-summary 178,542 / 69.8s.
+- **LOW OVERALL METRIC** (equal-task mean token+time ratio vs baseline, lower better) — post-edit-hook -24.4%, ules -1.5%, baseline 0%, occam +39.8%, static-checks +59.7%, gents +91.8%, instructions +141.8%, skills +157.9%, karpathy-bias +166.5%, ull +173.4%, alidation +210.4%, igor +305.1%, proof +487.3% (1/2 ok).
+- **LOW-MID** (csv-summary) — ules -29.4%, gents -24.6%, occam -14.5%, static-checks -5.6%, baseline 0%, post-edit-hook +16.3%, skills +27.8%, karpathy-bias +43.7%, instructions +72.4%, ull +84.9%, proof +129.3%, alidation +148.2%, igor +150.6%.
+- **MID** (expr-eval + interval-overlap) — gents -31.7%, occam -29.2%, static-checks -19.3%, post-edit-hook -12.7%, instructions -9.7%, baseline 0%, proof +268.7% (0/2 ok).
+- **BIAS** (wason + blanket) — ull -19.0%, instructions -8.7%, baseline 0%, proof +151.7%.
+- **ALL 7 TASKS** — post-edit-hook -0.9%, baseline 0%, ules +8.8%, occam +11.8%, static-checks +12.1%, gents +24.9%, instructions +45.6%, skills +76.0%, ull +76.9%, karpathy-bias +96.1%, alidation +133.2%, igor +149.4%, proof +277.8% (4/7 ok).
+
+## 2026-12-31 — resume free-model bias matrix, finish missing Blanket profiles on Alibaba flash 1214
+
+**Scope:** after opencode free daily quota reset, resumed opencode/deepseek-v4.1-flash-free profiles in .harness-bench/results-opencode-free-bias; quota hit again at Blanket alidation (gent-error, score 100.0%, 223,827 tokens, 157.7s). Per user decision, finished missing Blanket profiles with libaba-token-plan/deepseek-v4.1-flash-1214 one foreground run at a time into the same folder (complete Alibaba bias matrix already exists in .harness-bench/results-alibaba-bias).
+
+- **PASS** — free Wason 13/13 profiles, all ok 100.0% (baseline 117,018 tokens / 120.3s).
+- **PASS** — free Blanket baseline/instructions/skills/agents/rules/full, 6 ok 100.0% (baseline 167,700 tokens / 165.3s); free Blanket validation gent-error (score 100.0%, 223,827 tokens, 157.7s).
+- **PASS** — Alibaba Blanket alidation: 100.0%, 298,298 tokens, 158.0s, ok.
+- **PASS** — Alibaba Blanket karpathy-bias: 100.0%, 186,081 tokens, 115.6s, ok.
+- **PASS** — Alibaba Blanket post-edit-hook: 100.0%, 266,519 tokens, 119.7s, ok.
+- **PASS** — Alibaba Blanket occam: 100.0%, 138,875 tokens, 111.2s, ok.
+- **VERIFY PASS / EXECUTION BUDGET EXCEEDED** — Alibaba Blanket proof: score 100.0%, 461,871 tokens, 168.7s, status budget-exceeded (36 tool calls > 35).
+- **PASS** — Alibaba Blanket static-checks: 100.0%, 163,671 tokens, 101.0s, ok.
+- **PASS** — Alibaba Blanket igor: 100.0%, 167,145 tokens, 98.0s, ok.
+- **MATRIX RESULT** — .harness-bench/results-opencode-free-bias has 13/13 profiles for both bias tasks (Wason all free; Blanket 6 free + 7 Alibaba), all score 100.0%; mixed-model caveat.
