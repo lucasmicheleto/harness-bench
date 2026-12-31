@@ -1,0 +1,31 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "local": {
+      "name": "Local RTX 3050",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8090/v1"
+      },
+      "compatibility": {
+        "maxTokensField": "max_tokens",
+        "streamUsage": true
+      },
+      "models": {
+        "ministral-3-3b-instruct": {
+          "name": "Ministral 3 3B Instruct 2512 Q4_K_M (32k, KV q8_0)",
+          "limit": {
+            "context": 32768,
+            "input": 24576,
+            "output": 8192
+          },
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          }
+        }
+      }
+    }
+  }
+}
